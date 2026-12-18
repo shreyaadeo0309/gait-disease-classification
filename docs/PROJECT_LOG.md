@@ -1,0 +1,96 @@
+# Project log (diary)
+
+A simple record of what we did, why, and what we found. Newest entry at the bottom.
+
+---
+
+## 18 Dec 2026 — Project start
+
+### What we read
+- `finalyearproj_problemstat_obj_methodology.pdf` — problem, objectives, preprocessing, methodology.
+- `finalyearproj_dataset_model_basepaper_doc.pdf` — dataset details, base paper, models, novelty.
+
+### The project in one paragraph
+4 motion sensors (head, lower back, left foot, right foot) record people walking 10 m, turning
+and walking back. From these signals we want to tell which of 8 conditions a person has
+(healthy, stroke, Parkinson's, 2 neuropathies, knee/hip arthritis, ACL injury). The best
+published score is low (macro-F1 0.309), mainly because diseases look alike, some classes have
+very few people, and existing models ignore how body parts move *together*. Our idea: model the
+body as a small graph (GAT) and combine it with a channel-relation view (iTransformer).
+
+### Research we did
+- **Dataset file format** (from the dataset paper, PMC12546693):
+  - Hosted on figshare: doi 10.6084/m9.figshare.28806086 (7 files per recording, 1,356 recordings).
+  - Folders: `healthy / ortho / neuro` → cohort → patient → trial.
+  - We use `COH_#_##_processed_data.txt` (all 4 sensors, already filtered and aligned) and
+    `COH_#_##_meta.json` (labels).
+  - Column names look like `HE_FreeAcc_X`, `LB_Gyr_Z` (sensor prefix HE/LB/LF/RF).
+  - Useful metadata keys: `subject`, `age`, `sensor` (brand), `pathologyKey`,
+    `leftGaitEvents` / `rightGaitEvents` (each step as [toe-off, heel-strike] in samples),
+    `uturnBoundaries`.
+  - The class code is also the start of every file name (HS, CVA, PD, CIPN, RIL, KOA, HOA, ACL),
+    so we take the label from the file name.
+  - Not stated in the paper: the column separator. Our loader detects it automatically.
+- Crossformer was designed for forecasting; for classification we keep only its encoder
+  (two-stage attention) and average the tokens.
+- GAT is written by hand (about 30 lines) instead of installing PyTorch Geometric — our graph has
+  only 4 nodes, so this is simpler and works on Colab with no extra installs.
+
+### What we built
+| File | Purpose |
+|------|---------|
+| `src/config.py` | All settings in one place (window 200, stride 100, 5 folds, lr 0.001 …) |
+| `src/inspect_data.py` | Step 0: counts, brands, missing values, dead sensors |
+| `src/preprocess.py` | Steps 1–6 → `windows.npz` + `recordings.csv` |
+| `src/train.py` | 5-fold training/testing; steps 7–8 (z-score, augmentation) inside each fold |
+| `src/compare.py` | Comparison table, confusion matrices, brand/age shortcut checks |
+| `src/models/*` | Vanilla Transformer, iTransformer, Crossformer, Proposed (+ ablations) |
+| `tests/*` | Model shape test + fake dataset for an end-to-end test |
+| `notebooks/run_on_colab.ipynb` | Run everything on Colab's free GPU |
+
+### Decisions (and why)
+- **Label from file name** — every file starts with the class code; simple and reliable.
+- **Order of cleaning** — first keep only the 24 channels, then check for a dead sensor, then drop
+  empty rows. This way an empty *acceleration-with-gravity* column we don't use cannot
+  wrongly remove a recording.
+- **Very short recordings** (< 2 s after cropping) are padded with zeros to one window, so no
+  person is lost.
+- **Validation people** — about 1/6 of the training people of each fold, picked per class.
+  Early stopping looks at their macro-F1.
+- **Recording-level result** — the window probabilities of one recording are averaged, then the
+  highest class is the prediction. All reported scores are per recording.
+- **GitHub** — code and documents are on GitHub; the dataset is NOT (licence forbids sharing).
+
+### Testing (before we have the real data)
+- `tests/test_models.py`: all 6 models take a (batch, 200, 24) input and give 8 class scores.
+  Sizes: Vanilla 115k, iTransformer 113k, Crossformer 257k, Proposed 281k parameters
+  (all smaller than the base paper's 0.61 M).
+- Full run on a fake dataset (96 random recordings in the real file format): inspect →
+  preprocess → train all models → compare all worked. The dead-sensor recordings were dropped
+  and no person appeared in two folds. (Scores on fake data mean nothing.)
+
+### Real dataset added
+- The dataset was unzipped at `src/dataset/dataset/` (with its own `README.md` and `quick_start/`
+  loader). The code uses `src/dataset/dataset/data/` automatically when `data/raw/` does not exist.
+- The dataset's own loader reads files with `sep='\t'`, so the separator is **tab** — our reader now
+  uses tab directly.
+- The signal files are never uploaded to GitHub (`.gitignore` blocks every folder named `data/`).
+
+### Step 0 on the real data (`inspect_data.py`) — matches the PDFs exactly
+- 1,356 recordings, 260 people; per class: HS 73/360, CVA 49/128, PD 24/160, CIPN 19/98,
+  RIL 51/398, KOA 18/78, HOA 15/74, ACL 11/60 (people/recordings).
+- 419 recordings have empty rows at the end. 5 recordings (RIL_12_1 … RIL_12_5) have an empty head sensor.
+- Sensor brand names in the files: `MTw Awinda XSens` and `TechnoConcept`.
+- Brand vs class: ACL, KOA, HOA = only XSens; CVA = only TechnoConcept; HS, PD, CIPN, RIL have both.
+  So the brand shortcut check can only be done on HS, PD, CIPN and RIL.
+
+### Steps 1–6 on the real data (`preprocess.py`)
+- 5 faulty recordings dropped → **1,351 recordings, 32,975 windows** (PDF says 32,986: 11 windows
+  difference, less than 0.1 %, probably a small difference in how the crop edges are rounded).
+- Every recording gives at least 8 windows (median 21). No person appears in two folds.
+- Each test fold has about 270 recordings with every class present (e.g. 12 ACL recordings per fold).
+
+### Next steps
+1. Train the Vanilla Transformer first and check it is close to the base paper (≈ 0.31).
+2. Train the other models and ablations (Colab GPU), then `compare.py`.
+3. Fill in `docs/RESULTS.md`.

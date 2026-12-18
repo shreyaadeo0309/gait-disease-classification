@@ -1,0 +1,17 @@
+# The dataset licence (CC BY-NC-ND) does not allow sharing it, so it is never uploaded
+data/
+# large model weights
+results/**/*.pt
+# python / tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.vscode/
+.claude/
+# test output
+fake_data/
+
+# the downloaded dataset folder (authors' files) stays local
+src/dataset/
