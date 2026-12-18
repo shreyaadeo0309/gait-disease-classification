@@ -158,8 +158,8 @@ def main():
         summary[f"{key}_mean"], summary[f"{key}_std"] = float(np.mean(vals)), float(np.std(vals))
     with open(out_dir / "metrics.json", "w") as f:
         json.dump(summary, f, indent=2)
-    print(f"\n{args.model}: macro-F1 {summary['macro_f1_mean']:.3f} ± {summary['macro_f1_std']:.3f}"
-          f"   accuracy {summary['accuracy_mean']:.3f} ± {summary['accuracy_std']:.3f}")
+    print(f"\n{args.model}: macro-F1 {summary['macro_f1_mean']:.3f} +/- {summary['macro_f1_std']:.3f}"
+          f"   accuracy {summary['accuracy_mean']:.3f} +/- {summary['accuracy_std']:.3f}")
 
 
 if __name__ == "__main__":

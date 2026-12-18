@@ -90,6 +90,12 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
 - Every recording gives at least 8 windows (median 21). No person appears in two folds.
 - Each test fold has about 270 recordings with every class present (e.g. 12 ACL recordings per fold).
 
+### First real training check (laptop CPU)
+- Proposed model, fold 0 only, **1 epoch**: validation macro-F1 0.488, test macro-F1 0.419,
+  accuracy 0.509 (base paper: 0.309 / 0.436).
+- This was only a check that training works on the real data. One fold and one epoch is
+  **not a result**. Real results need all 5 folds with full training (on Colab).
+
 ### Next steps
 1. Train the Vanilla Transformer first and check it is close to the base paper (≈ 0.31).
 2. Train the other models and ablations (Colab GPU), then `compare.py`.
