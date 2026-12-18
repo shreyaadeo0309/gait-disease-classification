@@ -100,3 +100,8 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
 1. Train the Vanilla Transformer first and check it is close to the base paper (≈ 0.31).
 2. Train the other models and ablations (Colab GPU), then `compare.py`.
 3. Fill in `docs/RESULTS.md`.
+
+### GitHub
+- Private repository: https://github.com/shreyaadeo0309/gait-disease-classification
+- Contains code, documents and the two project brief PDFs (24 files). No dataset files.
+- To work on another computer or Colab: `git clone` the repo, then put the dataset in `data/raw/`.
