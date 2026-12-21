@@ -164,3 +164,16 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
   to each other. That fits the pattern so far: models that keep timing (Vanilla, Crossformer) beat the
   one that loses it (iTransformer, 0.326).
 - This is the score the proposed model has to beat (it is the "strongest rival" in our plan).
+
+## Proposed model result (model 4, all 5 folds)
+- **macro-F1 0.449 ± 0.060, accuracy 0.552 ± 0.024.**
+- vs Crossformer (0.457): −0.008. vs Vanilla (0.429): +0.020. vs base paper (0.309): +0.140.
+- Honest reading: the proposed model is **on par with Crossformer** (the best existing model), not
+  better overall. The gap (−0.008) is far smaller than the fold spread (± 0.06), so the two are
+  effectively tied. It is slightly ahead of Vanilla and well ahead of iTransformer and the base paper.
+- One clear plus: its accuracy is the **most stable across folds** (± 0.024, vs ± 0.045 to ± 0.087 for
+  the others). It behaves more consistently on different groups of unseen people.
+- We do **not** tune the proposed model further on its own. That would be unfair, because the other
+  models were not tuned either (same settings for all, as our methodology says).
+- Still to check: F1 per disease (does it help stroke / hip / knee, as designed?), the ablations
+  (does each part help?), and the gate / graph weights for explanation.
