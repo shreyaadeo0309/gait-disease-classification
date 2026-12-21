@@ -231,3 +231,13 @@ What we learn (in simple words):
   Graph only 0.463 ± 0.060 / 0.444 ± 0.073, Simple fusion 0.447 ± 0.046 / 0.457 ± 0.090.
 - Note: the proposed model has the **highest recall** (0.486): it finds the most of each disease's
   patients on average, while Crossformer has the highest precision (0.533).
+
+## Full comparison done (with the newest code)
+- Re-ran `compare.py` in Colab after `git pull`. No retraining.
+- Main finding per disease: the Proposed model is clearly the **best on knee osteoarthritis (F1 0.651
+  vs 0.441 for Crossformer)** and on ACL, and the best on the orthopedic group on average (0.510).
+  Crossformer is the best on the neurological group (0.476).
+- Our design guess was only partly right: the body graph helped knee osteoarthritis, but not stroke
+  or hip osteoarthritis.
+- CIPN is the hardest class for every model (F1 0.00–0.20).
+- Full write-up in `docs/RESULTS.md`. Still missing: the shortcut checks (brand/age) and the figures.
