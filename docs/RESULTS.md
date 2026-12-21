@@ -7,7 +7,7 @@
 | Model | Accuracy | Precision | Recall | Macro-F1 |
 |-------|----------|-----------|--------|----------|
 | Vanilla Transformer | 0.526 ± 0.045 | | | 0.429 ± 0.051 |
-| iTransformer | | | | |
+| iTransformer | 0.406 ± 0.087 | | | 0.326 ± 0.066 |
 | Crossformer | | | | |
 | **Proposed** | | | | |
 | Ablation: graph only | | | | |

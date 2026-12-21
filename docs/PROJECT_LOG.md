@@ -141,3 +141,16 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
   - a bar chart `macro_f1_chart.png` with the base paper as a dashed line;
   - confusion matrices and the brand / age shortcut checks.
 - Tested on the fake dataset: resuming, comparison and chart all work.
+
+## iTransformer result (model 2, all 5 folds)
+- **macro-F1 0.326 ± 0.066, accuracy 0.406 ± 0.087.**
+- 0.10 lower than Vanilla (0.429) and close to the base paper (0.309). Its folds also vary more
+  (± 0.066 / ± 0.087).
+- Why it is lower: iTransformer squeezes each channel's whole 2 s signal into one token, so it loses
+  the **timing inside a step** (when the heel strikes, when the foot swings). Our PDF predicted exactly
+  this weakness ("iTransformer: learns timing within a step: No"). Gait diseases seem to show up
+  strongly in that timing, which Vanilla keeps.
+- What it means for our model: the channel branch on its own is weak. In the proposed model it is
+  joined with the graph branch, which keeps timing (20 time pieces of 0.1 s). The learned gate can
+  give the channel branch less weight if it helps less. The ablations will show whether adding it
+  still helps.
