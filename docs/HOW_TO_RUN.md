@@ -27,7 +27,7 @@ exist, the code uses that folder automatically.
 
 ## 2a. Run on Google Colab (recommended)
 
-1. Upload the unzipped dataset to your Google Drive, for example into `MyDrive/gait_data/`.
+1. Upload the dataset **zip** to your Google Drive (anywhere). The notebook finds it and unzips it onto Colab's fast disk.
 2. Open `notebooks/run_on_colab.ipynb` in Colab (File → Open notebook → GitHub tab → this repo).
 3. Runtime → Change runtime type → **T4 GPU**.
 4. Run the cells from top to bottom. Results are saved to your Drive.
