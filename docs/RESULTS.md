@@ -99,14 +99,90 @@ Average F1 per group of diseases (simple average of the classes above):
 
 ## 4. Shortcut checks (sensor brand and age)
 
-*To be added from `results/shortcut_checks.csv`.*
-
 Why it matters: all orthopedic recordings (KOA, HOA, ACL) were made with XSens sensors and all stroke
 recordings with TechnoConcept sensors. Healthy and ACL people are also younger. So a model could partly
 learn the **brand** or the **age** instead of the disease. We dropped the gravity channels to reduce
-the brand effect. The check compares accuracy per brand inside the classes that have both brands (HS,
-PD, CIPN, RIL), and younger vs older people inside each class. The Proposed model is strongest on the
-orthopedic classes, so this check matters especially for it.
+the brand effect.
+
+How the check works: inside one disease, we split the recordings into two groups (by brand, or by
+younger / older than that class's median age) and compare how often the model is right in each group.
+If a model only learned the disease, both groups should score about the same.
+
+### 4a. Sensor brand (only classes recorded with both brands)
+
+| Class | Brand | Recordings | Vanilla | Crossformer | Proposed |
+|---|---|---:|---:|---:|---:|
+| HS (healthy) | XSens | 261 | 0.759 | 0.854 | 0.843 |
+| HS (healthy) | TechnoConcept | 99 | 0.485 | 0.646 | 0.485 |
+| PD | XSens | 25 | 0.080 | 0.120 | 0.040 |
+| PD | TechnoConcept | 135 | 0.489 | 0.519 | 0.548 |
+| RIL | XSens | 66 | 0.697 | 0.682 | 0.697 |
+| RIL | TechnoConcept | 327 | 0.520 | 0.529 | 0.502 |
+| CIPN | XSens | 5 | 0.000 | 0.000 | 0.000 |
+| CIPN | TechnoConcept | 93 | 0.000 | 0.226 | 0.140 |
+
+**Result: there is a brand shortcut, in all models.**
+- **Healthy people recorded with TechnoConcept** are recognised much less often (Proposed 0.485 vs
+  0.843 with XSens). TechnoConcept is the brand of all stroke and most neurological recordings, so the
+  models tend to call TechnoConcept-healthy people "sick".
+- **Parkinson's patients recorded with XSens** are almost never recognised (0.04–0.12 vs about 0.5 with
+  TechnoConcept). XSens is the brand of the orthopedic and most healthy recordings, so they get pushed
+  towards those classes. This group is small (25 recordings, a few people), so the exact numbers are rough.
+- RIL shows a smaller gap in the other direction (XSens slightly better).
+- Dropping the gravity channels was **not enough** to remove the brand effect. The two brands probably
+  differ in other ways too (noise level, internal filtering, how the sensor is fixed).
+- **The Proposed model is not better than the others here.** On healthy people its brand gap (0.36) is the
+  largest; Crossformer's is the smallest (0.21).
+
+**What this means for the knee-osteoarthritis result:** KOA, HOA and ACL are all XSens, so brand cannot be
+tested *inside* those classes. But brand alone cannot explain the KOA score: 261 healthy recordings and the
+HOA and ACL recordings are XSens too, so the model still has to tell KOA apart from many other XSens
+recordings. Brand may help it rule out stroke, though.
+
+### 4b. Age (inside each class: younger vs older than the class median)
+
+| Class (median age) | Group | Recordings | Vanilla | Crossformer | Proposed |
+|---|---|---:|---:|---:|---:|
+| HS (34) | younger | 189 | 0.778 | 0.857 | 0.857 |
+| HS (34) | older | 171 | 0.579 | 0.731 | 0.620 |
+| ACL (35) | younger | 31 | 0.290 | 0.161 | **0.000** |
+| ACL (35) | older | 29 | 0.517 | 0.345 | 0.655 |
+| KOA (68) | younger | 39 | 0.564 | 0.308 | 0.692 |
+| KOA (68) | older | 39 | 0.590 | 0.410 | 0.769 |
+| HOA (72) | younger | 38 | 0.447 | 0.605 | 0.316 |
+| HOA (72) | older | 36 | 0.333 | 0.667 | 0.417 |
+| PD (74) | younger | 85 | 0.529 | 0.682 | 0.565 |
+| PD (74) | older | 75 | 0.307 | 0.200 | 0.360 |
+| CVA (59) | younger | 66 | 0.682 | 0.652 | 0.576 |
+| CVA (59) | older | 62 | 0.677 | 0.661 | 0.661 |
+| RIL (62) | younger | 201 | 0.532 | 0.493 | 0.478 |
+| RIL (62) | older | 187 | 0.561 | 0.631 | 0.610 |
+| CIPN (63) | younger | 53 | 0.000 | 0.283 | 0.208 |
+| CIPN (63) | older | 45 | 0.000 | 0.044 | 0.133 |
+
+**Result: age has an effect too, but it is mixed.**
+- **Older healthy people** are recognised less often in every model. Walking naturally changes with age,
+  so older healthy walking looks more like a patient's. This is partly real biology, not only a shortcut.
+- **Young ACL patients are never recognised by the Proposed model** (0.000), while older ACL patients are
+  (0.655). Young ACL patients probably walk almost normally and look like the many young healthy people.
+- **Older Parkinson's patients** are recognised less often by all models (they look like the other older
+  neurological groups).
+- **Knee osteoarthritis has no age problem for the Proposed model** (0.692 younger vs 0.769 older), which
+  supports that its KOA result is real.
+- Stroke (CVA) shows no age effect in any model.
+
+### 4c. Summary of the shortcut checks
+- All models partly rely on **sensor brand**, even after removing gravity. This is a property of the dataset
+  (brand is mixed up with disease) that **no model in this study solves**, ours included. The base paper did not
+  check this at all, so this check is one of our contributions.
+- **Age** effects exist, but some are natural (older healthy walking) and some come from patients who walk
+  almost normally (young ACL).
+- A recording is easier to classify when it looks like the "typical" member of its class (typical brand,
+  typical age), and harder when it looks like another class's typical member.
+- Possible fixes for future work: normalise each brand separately, or train the model to ignore brand
+  (adversarial training). Both need all models to be re-trained.
+- Caution: some groups are small (PD-XSens 25 recordings, CIPN-XSens 5), and recordings of the same person
+  are not independent, so exact values are rough.
 
 ---
 
@@ -120,11 +196,14 @@ orthopedic classes, so this check matters especially for it.
   is better on the neurological diseases.
 - The ablations show that the body graph is the useful branch, and that cross-attention and the gate
   are needed to combine the two branches well.
+- The shortcut checks show that **all models partly use the sensor brand** (and some age effects), even
+  after removing gravity. Our model is not immune. Its knee-osteoarthritis strength is not explained by
+  brand or age alone.
 - **Limitations:**
   - All models overfit the training people quickly.
   - The validation group used for early stopping is small, so its score is noisy.
   - Small classes make per-disease scores uncertain.
-  - The brand and age links in the dataset still need the shortcut check.
+  - Sensor brand is mixed up with disease in the dataset, and the models partly use it.
   - Our setup is not identical to the base paper's.
 
 Figures (bar chart, confusion matrices) will be added in `results/` once they are downloaded from Drive.

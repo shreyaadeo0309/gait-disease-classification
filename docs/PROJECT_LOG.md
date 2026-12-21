@@ -241,3 +241,15 @@ What we learn (in simple words):
   or hip osteoarthritis.
 - CIPN is the hardest class for every model (F1 0.00–0.20).
 - Full write-up in `docs/RESULTS.md`. Still missing: the shortcut checks (brand/age) and the figures.
+
+## Shortcut checks (objective 5)
+- First try printed an empty table: my cell filtered on long model names, but the file stores short
+  names (`vanilla`, `proposed`). Fixed the cell; nothing was wrong with the results.
+- **Brand:** all models partly use the sensor brand. Healthy people recorded with TechnoConcept (the
+  brand of all stroke recordings) are recognised far less often (Proposed 0.485 vs 0.843 with XSens).
+  Parkinson's patients recorded with XSens (the orthopedic brand) are almost never recognised.
+  Dropping gravity channels was not enough. Our model is not better than the others here.
+- **Age:** older healthy people and young ACL patients are harder (they look like other classes).
+  Knee osteoarthritis shows no age problem for our model, which supports that its KOA result is real.
+- Written up in `docs/RESULTS.md` section 4. Future fix: per-brand normalisation or adversarial
+  training (would need all models re-trained).
