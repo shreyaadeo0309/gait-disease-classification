@@ -1,12 +1,12 @@
 # Results
 
-> Not filled in yet. After training, run `python src/compare.py` and copy
+> Filled in as each model finishes (Colab T4 GPU). Precision and recall: see `results/comparison.csv` after running `compare.py`.
 > `results/comparison.csv` here. All numbers are mean ± standard deviation over the
 > 5 folds, measured on recordings of people the model never saw.
 
 | Model | Accuracy | Precision | Recall | Macro-F1 |
 |-------|----------|-----------|--------|----------|
-| Vanilla Transformer | | | | |
+| Vanilla Transformer | 0.526 ± 0.045 | | | 0.429 ± 0.051 |
 | iTransformer | | | | |
 | Crossformer | | | | |
 | **Proposed** | | | | |

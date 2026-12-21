@@ -109,3 +109,21 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
 ## 21 Dec 2026 — Colab setup
 - The dataset was uploaded to Google Drive as one zip (uploading thousands of small files is very slow).
 - The notebook now finds the zip in Drive and unzips it onto Colab's own disk (fast). Preprocessed data and results are saved in Drive, so preprocessing runs only once.
+
+## Vanilla Transformer result (model 1, Colab GPU, all 5 folds)
+- **macro-F1 0.429 ± 0.051, accuracy 0.526 ± 0.045** (per recording, people never seen in training).
+- Base paper: macro-F1 0.309, accuracy 0.436. Our reference model is about 0.12 macro-F1 higher.
+- Why this matters: the plan was that the Vanilla Transformer should land *close to* the base paper,
+  to show our pipeline is sound. It is higher instead, so we must explain the gap honestly.
+- Things we checked that rule out data leakage: folds are split by person (the code stops with an
+  error if any person is in two folds), z-score uses training people only, validation people come
+  from the training folds only.
+- Likely reasons for the gap (our setup differs from the base paper's):
+  1. We give one answer per **recording** (averaging about 24 windows); the base paper may score
+     single windows, which is harder.
+  2. We crop away standing still and keep only gravity-free acceleration + rotation (24 channels).
+  3. Class-weighted loss and early stopping on macro-F1.
+  4. 5 folds instead of 10.
+- Consequence: the fair comparison is between **our own models**, all run through this same
+  pipeline. The base paper number stays in the table as background, not as the main competitor.
+- Next: iTransformer, Crossformer, Proposed, then the ablations.
