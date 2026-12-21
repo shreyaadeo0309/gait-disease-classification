@@ -127,3 +127,17 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
 - Consequence: the fair comparison is between **our own models**, all run through this same
   pipeline. The base paper number stays in the table as background, not as the main competitor.
 - Next: iTransformer, Crossformer, Proposed, then the ablations.
+
+## Making the rest of the training easier
+- **Resume:** `train.py` now skips folds that already finished (their predictions are in Drive).
+  If Colab disconnects in the middle of a model, running it again only trains the missing folds.
+- **One cell for everything:** the Colab notebook has a cell that trains every model that is not
+  finished yet (iTransformer → Crossformer → Proposed → 2 ablations) and then runs the comparison.
+- **Bigger comparison** (`compare.py`):
+  - main table with accuracy, precision, recall, macro-F1, and the macro-F1 difference vs
+    **Vanilla** and vs the **base paper**;
+  - F1 for each disease (`per_class_f1.csv`), to see if the proposed model helps one-sided
+    conditions like stroke, hip and knee arthritis, as we expect;
+  - a bar chart `macro_f1_chart.png` with the base paper as a dashed line;
+  - confusion matrices and the brand / age shortcut checks.
+- Tested on the fake dataset: resuming, comparison and chart all work.

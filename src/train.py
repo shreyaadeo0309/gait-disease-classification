@@ -10,6 +10,7 @@ For each fold:
 
 Run:  python src/train.py --model vanilla
       python src/train.py --model proposed --epochs 5 --folds 0     (quick try)
+Folds that already finished are skipped (useful when Colab disconnects); use --restart to redo them.
 Output: results/<model>/  (predictions per fold, metrics.json, best weights)
 """
 import argparse
@@ -129,6 +130,8 @@ def main():
     parser.add_argument("--model", required=True, choices=MODEL_NAMES)
     parser.add_argument("--epochs", type=int, default=config.MAX_EPOCHS)
     parser.add_argument("--folds", type=int, nargs="*", default=list(range(config.N_FOLDS)))
+    parser.add_argument("--restart", action="store_true",
+                        help="train all folds again, even those already finished")
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -144,9 +147,15 @@ def main():
     fold_metrics = []
     for fold in args.folds:
         start = time.time()
-        preds, state = run_fold(args.model, fold, X, y, rec, recs, device, args.epochs)
-        preds.to_csv(out_dir / f"fold{fold}_predictions.csv", index=False)
-        torch.save(state, out_dir / f"fold{fold}_weights.pt")
+        pred_file = out_dir / f"fold{fold}_predictions.csv"
+        if pred_file.exists() and not args.restart:
+            # finished in an earlier session (e.g. Colab disconnected later) -> reuse it
+            print(f"Fold {fold}: already done, loading saved predictions")
+            preds = pd.read_csv(pred_file)
+        else:
+            preds, state = run_fold(args.model, fold, X, y, rec, recs, device, args.epochs)
+            preds.to_csv(pred_file, index=False)
+            torch.save(state, out_dir / f"fold{fold}_weights.pt")
         m = compute_metrics(preds["label"].to_numpy(), preds["pred"].to_numpy())
         m["fold"], m["minutes"] = fold, round((time.time() - start) / 60, 1)
         fold_metrics.append(m)
