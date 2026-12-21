@@ -1,7 +1,7 @@
 # Results
 
 > Filled in as each model finishes (Colab T4 GPU). Precision and recall: see `results/comparison.csv` after running `compare.py`.
-> `results/comparison.csv` here. All numbers are mean ± standard deviation over the
+> All numbers are mean ± standard deviation over the
 > 5 folds, measured on recordings of people the model never saw.
 
 | Model | Accuracy | Precision | Recall | Macro-F1 |
