@@ -219,3 +219,15 @@ What we learn (in simple words):
   every model back (they all end near 0.43–0.46) and makes the ± spreads large.
 - Possible improvement for later (must be applied to **all** models and all re-run): stronger
   regularisation (more dropout / augmentation) and a steadier stopping rule. Listed as a limitation.
+
+## Comparison problem and fix
+- The first comparison in Colab ran with an **old copy of the code** (commit e8d42e6), so it had no
+  per-disease F1, no "vs Vanilla / vs base paper" columns and no bar chart. Training results were fine.
+- Fix: `git pull` in Colab, then run `compare.py` again (no retraining needed: it only reads the saved
+  predictions). The notebook's comparison cells now always `git pull` first.
+- Precision and recall from that run (mean ± std over 5 folds):
+  Vanilla 0.482 ± 0.043 / 0.479 ± 0.057, iTransformer 0.384 ± 0.079 / 0.357 ± 0.094,
+  Crossformer 0.533 ± 0.022 / 0.480 ± 0.064, Proposed 0.460 ± 0.052 / 0.486 ± 0.085,
+  Graph only 0.463 ± 0.060 / 0.444 ± 0.073, Simple fusion 0.447 ± 0.046 / 0.457 ± 0.090.
+- Note: the proposed model has the **highest recall** (0.486): it finds the most of each disease's
+  patients on average, while Crossformer has the highest precision (0.533).
