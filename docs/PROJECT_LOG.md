@@ -177,3 +177,12 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
   models were not tuned either (same settings for all, as our methodology says).
 - Still to check: F1 per disease (does it help stroke / hip / knee, as designed?), the ablations
   (does each part help?), and the gate / graph weights for explanation.
+
+## Ablation: simple fusion (both branches, no cross-attention, no gate)
+- **macro-F1 0.420 ± 0.079, accuracy 0.533 ± 0.060.**
+- Full proposed model: 0.449 ± 0.060 / 0.552 ± 0.024 → removing cross-attention and the gate costs
+  **−0.029 macro-F1** and makes results **less stable** (accuracy spread ± 0.060 vs ± 0.024).
+- Honest reading: the direction supports our fusion design (the smart fusion beats simply gluing
+  the branches together), but −0.029 is within the fold spread, so it is a hint, not proof.
+- The clearer effect is on stability: the cross-attention + gate makes the model behave more
+  consistently across different groups of unseen people.

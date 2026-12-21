@@ -11,7 +11,7 @@
 | Crossformer | 0.568 ± 0.074 | | | 0.457 ± 0.063 |
 | **Proposed** | 0.552 ± 0.024 | | | 0.449 ± 0.060 |
 | Ablation: graph only | | | | |
-| Ablation: simple fusion | | | | |
+| Ablation: simple fusion | 0.533 ± 0.060 | | | 0.420 ± 0.079 |
 | Base paper (Wu et al. 2026) | 0.436 | – | – | 0.309 |
 
 ## Shortcut checks
