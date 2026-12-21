@@ -59,8 +59,11 @@ def per_recording(window_probs, window_rec):
     return recs, np.stack([window_probs[window_rec == r].mean(axis=0) for r in recs])
 
 
-def run_fold(model_name, fold, X, y, rec, recs, device, max_epochs):
-    set_seed(config.SEED + fold)
+def split_and_normalise(fold, X, rec, recs):
+    """Which windows are train / validation / test in this fold, and the z-scored data.
+
+    Shared with explain.py, so the saved models see their data exactly as in training.
+    """
     test_recs = recs.index[recs["fold"] == fold].to_numpy()
     train_val = recs[recs["fold"] != fold]
 
@@ -76,6 +79,12 @@ def run_fold(model_name, fold, X, y, rec, recs, device, max_epochs):
     mean = X[tr].mean(axis=(0, 1), keepdims=True)
     std = X[tr].std(axis=(0, 1), keepdims=True) + 1e-6
     Xn = ((X - mean) / std).astype(np.float32)
+    return tr, va, te, Xn
+
+
+def run_fold(model_name, fold, X, y, rec, recs, device, max_epochs):
+    set_seed(config.SEED + fold)
+    tr, va, te, Xn = split_and_normalise(fold, X, rec, recs)
 
     # class weights: rare classes (e.g. ACL) count more in the loss
     counts = np.bincount(y[tr], minlength=len(config.CLASSES)).astype(np.float32)

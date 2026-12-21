@@ -55,6 +55,7 @@ src/
   train.py             train + test one model on 5 folds (steps 7-8 inside)
   metrics.py           accuracy, precision, recall, macro-F1
   compare.py           comparison table, confusion matrices, shortcut checks
+  explain.py           which body connections / branch the proposed model uses per disease
   models/              the 4 models
 tests/                 quick checks with fake data
 notebooks/             Google Colab notebook to run everything on a free GPU

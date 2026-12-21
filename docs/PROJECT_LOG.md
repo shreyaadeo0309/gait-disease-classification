@@ -264,3 +264,15 @@ What we learn (in simple words):
 - Honest trade-off: our model's strong knee-OA score comes partly from predicting "knee" more often,
   so it calls 26 hip patients "knee" (HOA correct 27/74 vs 47/74 for Crossformer).
 - Results summary and chart added to the README.
+
+## Explanation script (methodology step 9)
+- New `src/explain.py`: loads the 5 saved Proposed models (no training) and runs each on its own
+  test people. It collects:
+  - **graph attention**: for each body part, how much it listens to each connected body part,
+    averaged per disease → 8 heat maps (`explain_graph_attention.png`, `explain_edges.csv`);
+  - **gate**: per recording, 1 = trusts the body-graph branch, 0 = trusts the channel branch →
+    average per disease (`explain_gate.csv`, `explain_gate.png`).
+- `train.py` now shares its split + normalisation code (`split_and_normalise`) with `explain.py`, so the
+  models see their test data exactly as in training. Training behaviour is unchanged.
+- Tested on the fake dataset (works; values are flat there, as expected after 2 epochs on random data).
+- Added a cell at the end of the Colab notebook.

@@ -55,6 +55,7 @@ pip install -r requirements.txt
 | Ablation | `python src/train.py --model ablation_graph_only` | |
 | Ablation | `python src/train.py --model ablation_simple_fusion` | |
 | Compare | `python src/compare.py` | Table + confusion matrices + shortcut checks in `results/`. |
+| Explain | `python src/explain.py` | Graph attention and gate of the Proposed model per disease. |
 
 Quick try (1 fold, 3 epochs): `python src/train.py --model proposed --folds 0 --epochs 3`
 
