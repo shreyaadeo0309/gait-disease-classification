@@ -8,7 +8,7 @@
 |-------|----------|-----------|--------|----------|
 | Vanilla Transformer | 0.526 ± 0.045 | | | 0.429 ± 0.051 |
 | iTransformer | 0.406 ± 0.087 | | | 0.326 ± 0.066 |
-| Crossformer | | | | |
+| Crossformer | 0.568 ± 0.074 | | | 0.457 ± 0.063 |
 | **Proposed** | | | | |
 | Ablation: graph only | | | | |
 | Ablation: simple fusion | | | | |

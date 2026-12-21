@@ -154,3 +154,13 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
   joined with the graph branch, which keeps timing (20 time pieces of 0.1 s). The learned gate can
   give the channel branch less weight if it helps less. The ablations will show whether adding it
   still helps.
+
+## Crossformer result (model 3, all 5 folds)
+- **macro-F1 0.457 ± 0.063, accuracy 0.568 ± 0.074** — best so far.
+- vs Vanilla (0.429): +0.028. vs base paper (0.309): +0.148.
+- Careful: +0.028 is **smaller than the fold-to-fold spread** (about ± 0.06), so Crossformer and
+  Vanilla are "about the same, Crossformer slightly ahead", not clearly better.
+- Why it does well: it keeps timing (0.2 s segments inside each channel) **and** lets channels talk
+  to each other. That fits the pattern so far: models that keep timing (Vanilla, Crossformer) beat the
+  one that loses it (iTransformer, 0.326).
+- This is the score the proposed model has to beat (it is the "strongest rival" in our plan).
