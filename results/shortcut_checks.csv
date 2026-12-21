@@ -1,0 +1,145 @@
+model,class,check,n,accuracy
+vanilla,ACL,age younger (median 35),31,0.29
+vanilla,ACL,age older (median 35),29,0.517
+vanilla,CIPN,brand=MTw Awinda XSens,5,0.0
+vanilla,CIPN,brand=TechnoConcept,93,0.0
+vanilla,CIPN,age younger (median 63),53,0.0
+vanilla,CIPN,age older (median 63),45,0.0
+vanilla,CVA,age younger (median 59),66,0.682
+vanilla,CVA,age older (median 59),62,0.677
+vanilla,HOA,age younger (median 72),38,0.447
+vanilla,HOA,age older (median 72),36,0.333
+vanilla,HS,brand=MTw Awinda XSens,261,0.759
+vanilla,HS,brand=TechnoConcept,99,0.485
+vanilla,HS,age younger (median 34),189,0.778
+vanilla,HS,age older (median 34),171,0.579
+vanilla,KOA,age younger (median 68),39,0.564
+vanilla,KOA,age older (median 68),39,0.59
+vanilla,PD,brand=MTw Awinda XSens,25,0.08
+vanilla,PD,brand=TechnoConcept,135,0.489
+vanilla,PD,age younger (median 74),85,0.529
+vanilla,PD,age older (median 74),75,0.307
+vanilla,RIL,brand=MTw Awinda XSens,66,0.697
+vanilla,RIL,brand=TechnoConcept,327,0.52
+vanilla,RIL,age younger (median 62),201,0.532
+vanilla,RIL,age older (median 62),187,0.561
+itransformer,ACL,age younger (median 35),31,0.129
+itransformer,ACL,age older (median 35),29,0.0
+itransformer,CIPN,brand=MTw Awinda XSens,5,0.0
+itransformer,CIPN,brand=TechnoConcept,93,0.237
+itransformer,CIPN,age younger (median 63),53,0.189
+itransformer,CIPN,age older (median 63),45,0.267
+itransformer,CVA,age younger (median 59),66,0.621
+itransformer,CVA,age older (median 59),62,0.548
+itransformer,HOA,age younger (median 72),38,0.342
+itransformer,HOA,age older (median 72),36,0.583
+itransformer,HS,brand=MTw Awinda XSens,261,0.801
+itransformer,HS,brand=TechnoConcept,99,0.313
+itransformer,HS,age younger (median 34),189,0.847
+itransformer,HS,age older (median 34),171,0.468
+itransformer,KOA,age younger (median 68),39,0.359
+itransformer,KOA,age older (median 68),39,0.128
+itransformer,PD,brand=MTw Awinda XSens,25,0.2
+itransformer,PD,brand=TechnoConcept,135,0.23
+itransformer,PD,age younger (median 74),85,0.247
+itransformer,PD,age older (median 74),75,0.2
+itransformer,RIL,brand=MTw Awinda XSens,66,0.106
+itransformer,RIL,brand=TechnoConcept,327,0.339
+itransformer,RIL,age younger (median 62),201,0.328
+itransformer,RIL,age older (median 62),187,0.278
+crossformer,ACL,age younger (median 35),31,0.161
+crossformer,ACL,age older (median 35),29,0.345
+crossformer,CIPN,brand=MTw Awinda XSens,5,0.0
+crossformer,CIPN,brand=TechnoConcept,93,0.226
+crossformer,CIPN,age younger (median 63),53,0.283
+crossformer,CIPN,age older (median 63),45,0.133
+crossformer,CVA,age younger (median 59),66,0.652
+crossformer,CVA,age older (median 59),62,0.661
+crossformer,HOA,age younger (median 72),38,0.605
+crossformer,HOA,age older (median 72),36,0.667
+crossformer,HS,brand=MTw Awinda XSens,261,0.854
+crossformer,HS,brand=TechnoConcept,99,0.646
+crossformer,HS,age younger (median 34),189,0.857
+crossformer,HS,age older (median 34),171,0.731
+crossformer,KOA,age younger (median 68),39,0.308
+crossformer,KOA,age older (median 68),39,0.41
+crossformer,PD,brand=MTw Awinda XSens,25,0.12
+crossformer,PD,brand=TechnoConcept,135,0.519
+crossformer,PD,age younger (median 74),85,0.682
+crossformer,PD,age older (median 74),75,0.2
+crossformer,RIL,brand=MTw Awinda XSens,66,0.682
+crossformer,RIL,brand=TechnoConcept,327,0.529
+crossformer,RIL,age younger (median 62),201,0.493
+crossformer,RIL,age older (median 62),187,0.631
+proposed,ACL,age younger (median 35),31,0.0
+proposed,ACL,age older (median 35),29,0.655
+proposed,CIPN,brand=MTw Awinda XSens,5,0.0
+proposed,CIPN,brand=TechnoConcept,93,0.14
+proposed,CIPN,age younger (median 63),53,0.208
+proposed,CIPN,age older (median 63),45,0.044
+proposed,CVA,age younger (median 59),66,0.576
+proposed,CVA,age older (median 59),62,0.661
+proposed,HOA,age younger (median 72),38,0.316
+proposed,HOA,age older (median 72),36,0.417
+proposed,HS,brand=MTw Awinda XSens,261,0.843
+proposed,HS,brand=TechnoConcept,99,0.485
+proposed,HS,age younger (median 34),189,0.857
+proposed,HS,age older (median 34),171,0.62
+proposed,KOA,age younger (median 68),39,0.692
+proposed,KOA,age older (median 68),39,0.769
+proposed,PD,brand=MTw Awinda XSens,25,0.04
+proposed,PD,brand=TechnoConcept,135,0.548
+proposed,PD,age younger (median 74),85,0.565
+proposed,PD,age older (median 74),75,0.36
+proposed,RIL,brand=MTw Awinda XSens,66,0.697
+proposed,RIL,brand=TechnoConcept,327,0.502
+proposed,RIL,age younger (median 62),201,0.478
+proposed,RIL,age older (median 62),187,0.61
+ablation_graph_only,ACL,age younger (median 35),31,0.032
+ablation_graph_only,ACL,age older (median 35),29,0.621
+ablation_graph_only,CIPN,brand=MTw Awinda XSens,5,0.0
+ablation_graph_only,CIPN,brand=TechnoConcept,93,0.054
+ablation_graph_only,CIPN,age younger (median 63),53,0.075
+ablation_graph_only,CIPN,age older (median 63),45,0.022
+ablation_graph_only,CVA,age younger (median 59),66,0.606
+ablation_graph_only,CVA,age older (median 59),62,0.677
+ablation_graph_only,HOA,age younger (median 72),38,0.316
+ablation_graph_only,HOA,age older (median 72),36,0.667
+ablation_graph_only,HS,brand=MTw Awinda XSens,261,0.877
+ablation_graph_only,HS,brand=TechnoConcept,99,0.444
+ablation_graph_only,HS,age younger (median 34),189,0.889
+ablation_graph_only,HS,age older (median 34),171,0.614
+ablation_graph_only,KOA,age younger (median 68),39,0.359
+ablation_graph_only,KOA,age older (median 68),39,0.41
+ablation_graph_only,PD,brand=MTw Awinda XSens,25,0.2
+ablation_graph_only,PD,brand=TechnoConcept,135,0.415
+ablation_graph_only,PD,age younger (median 74),85,0.447
+ablation_graph_only,PD,age older (median 74),75,0.307
+ablation_graph_only,RIL,brand=MTw Awinda XSens,66,0.682
+ablation_graph_only,RIL,brand=TechnoConcept,327,0.535
+ablation_graph_only,RIL,age younger (median 62),201,0.498
+ablation_graph_only,RIL,age older (median 62),187,0.642
+ablation_simple_fusion,ACL,age younger (median 35),31,0.032
+ablation_simple_fusion,ACL,age older (median 35),29,0.586
+ablation_simple_fusion,CIPN,brand=MTw Awinda XSens,5,0.0
+ablation_simple_fusion,CIPN,brand=TechnoConcept,93,0.065
+ablation_simple_fusion,CIPN,age younger (median 63),53,0.113
+ablation_simple_fusion,CIPN,age older (median 63),45,0.0
+ablation_simple_fusion,CVA,age younger (median 59),66,0.485
+ablation_simple_fusion,CVA,age older (median 59),62,0.613
+ablation_simple_fusion,HOA,age younger (median 72),38,0.211
+ablation_simple_fusion,HOA,age older (median 72),36,0.5
+ablation_simple_fusion,HS,brand=MTw Awinda XSens,261,0.805
+ablation_simple_fusion,HS,brand=TechnoConcept,99,0.414
+ablation_simple_fusion,HS,age younger (median 34),189,0.82
+ablation_simple_fusion,HS,age older (median 34),171,0.561
+ablation_simple_fusion,KOA,age younger (median 68),39,0.487
+ablation_simple_fusion,KOA,age older (median 68),39,0.667
+ablation_simple_fusion,PD,brand=MTw Awinda XSens,25,0.28
+ablation_simple_fusion,PD,brand=TechnoConcept,135,0.504
+ablation_simple_fusion,PD,age younger (median 74),85,0.553
+ablation_simple_fusion,PD,age older (median 74),75,0.373
+ablation_simple_fusion,RIL,brand=MTw Awinda XSens,66,0.636
+ablation_simple_fusion,RIL,brand=TechnoConcept,327,0.578
+ablation_simple_fusion,RIL,age younger (median 62),201,0.537
+ablation_simple_fusion,RIL,age older (median 62),187,0.658

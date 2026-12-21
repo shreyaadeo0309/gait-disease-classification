@@ -253,3 +253,14 @@ What we learn (in simple words):
   Knee osteoarthritis shows no age problem for our model, which supports that its KOA result is real.
 - Written up in `docs/RESULTS.md` section 4. Future fix: per-brand normalisation or adversarial
   training (would need all models re-trained).
+
+## Figures and confusion matrices
+- Copied the downloaded files (bar chart, 6 confusion matrices, per-disease F1, shortcut checks) from
+  Downloads into `results/` and added them to GitHub (no model weights).
+- Confusion matrices show two blocks: neurological diseases are confused with each other (RIL is the
+  "magnet"), orthopedic diseases with each other and with healthy, and the two blocks almost never mix
+  (partly real, partly the brand shortcut).
+- ACL patients are mostly called healthy. CIPN is spread everywhere.
+- Honest trade-off: our model's strong knee-OA score comes partly from predicting "knee" more often,
+  so it calls 26 hip patients "knee" (HOA correct 27/74 vs 47/74 for Crossformer).
+- Results summary and chart added to the README.

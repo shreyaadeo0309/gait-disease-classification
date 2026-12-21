@@ -80,6 +80,42 @@ Average F1 per group of diseases (simple average of the classes above):
 
 ---
 
+## 2b. Which diseases get confused (confusion matrices)
+
+Rows = the true disease, columns = what the model said. The diagonal shows the correct answers.
+All 1,351 recordings, each tested once by a model that never saw that person.
+
+| Proposed | Crossformer |
+|---|---|
+| ![Proposed](../results/confusion_proposed.png) | ![Crossformer](../results/confusion_crossformer.png) |
+
+Other models: [Vanilla](../results/confusion_vanilla.png), [iTransformer](../results/confusion_itransformer.png),
+[graph only](../results/confusion_ablation_graph_only.png), [simple fusion](../results/confusion_ablation_simple_fusion.png).
+
+**What we see (both models show the same pattern):**
+1. **Two separate "blocks".** The neurological diseases (CVA, PD, CIPN, RIL) are confused with *each other*, and the
+   orthopedic ones (KOA, HOA, ACL) with *each other* and with healthy. But a neurological patient is almost **never**
+   called orthopedic, and the other way round (the cells between the blocks are nearly all 0). Part of this is real (the
+   groups walk differently), and part is the brand shortcut from section 4 (orthopedic = XSens only).
+2. **Inside the neurological block, RIL is the "magnet".** It is the biggest class (398 recordings), so many PD (48),
+   CIPN (36) and CVA (27) patients are called RIL. RIL itself is often called PD (67) or stroke (58).
+3. **CIPN is spread everywhere:** only 13 of 98 are correct for the Proposed model; the rest go to RIL, PD and healthy.
+4. **ACL patients are mostly called healthy** (Proposed 35 of 60, Crossformer 39 of 60). They are young and many walk
+   almost normally (see the age check).
+5. **Healthy people are recognised best** (Proposed 268 of 360, Crossformer 287 of 360), but errors spread over all
+   diseases.
+6. **Hip and knee osteoarthritis are mixed up.** This is where the two models differ:
+   - Proposed: KOA 57 of 78 correct (best of all models), but it calls 26 hip patients "knee", so HOA drops to 27 of 74.
+   - Crossformer: KOA only 28 of 78 correct, but HOA 47 of 74.
+   - So part of our model's strong knee result comes from **predicting "knee" more often**, at the cost of hip.
+     This is an honest trade-off, not a free gain. (Its KOA F1 is still clearly the best: 0.651 vs 0.441.)
+
+**Overall comparison (macro-F1, red line = base paper):**
+
+![Macro-F1 chart](../results/macro_f1_chart.png)
+
+---
+
 ## 3. Ablation studies (does each part of the Proposed model help?)
 
 | Version | Macro-F1 | Accuracy |
@@ -206,4 +242,4 @@ recordings. Brand may help it rule out stroke, though.
   - Sensor brand is mixed up with disease in the dataset, and the models partly use it.
   - Our setup is not identical to the base paper's.
 
-Figures (bar chart, confusion matrices) will be added in `results/` once they are downloaded from Drive.
+Figures and result tables are in the `results/` folder (copied from Google Drive).

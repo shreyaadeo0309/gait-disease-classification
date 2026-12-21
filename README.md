@@ -28,6 +28,22 @@ fused with iTransformer**, which knows how the body parts are connected.
 
 Plus ablations: graph branch only, and both branches joined without cross-attention/gate.
 
+## Results (5-fold, people never seen in training)
+
+| Model | Accuracy | Macro-F1 |
+|-------|----------|----------|
+| Vanilla Transformer | 0.526 ± 0.045 | 0.429 ± 0.051 |
+| iTransformer | 0.406 ± 0.087 | 0.326 ± 0.066 |
+| Crossformer | 0.568 ± 0.074 | 0.457 ± 0.063 |
+| **Proposed (GAT + fusion)** | 0.552 ± 0.024 | 0.449 ± 0.060 |
+| Base paper (Wu et al. 2026) | 0.436 | 0.309 |
+
+![Macro-F1 of all models](results/macro_f1_chart.png)
+
+In short: the proposed model is tied with Crossformer overall, is the most stable, and is the best on
+knee osteoarthritis and the orthopedic group. All models partly rely on sensor brand (a dataset issue).
+Full analysis: [docs/RESULTS.md](docs/RESULTS.md).
+
 ## Project layout
 
 ```
