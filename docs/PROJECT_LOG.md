@@ -186,3 +186,36 @@ body as a small graph (GAT) and combine it with a channel-relation view (iTransf
   the branches together), but −0.029 is within the fold spread, so it is a hint, not proof.
 - The clearer effect is on stability: the cross-attention + gate makes the model behave more
   consistently across different groups of unseen people.
+
+## Ablation: graph branch only (GAT + temporal Transformer, no channel branch, no fusion)
+- **macro-F1 0.430 ± 0.067, accuracy 0.536 ± 0.050.**
+
+### All ablations together (parts of the proposed model)
+| Version | Macro-F1 | Accuracy |
+|---|---|---|
+| Graph branch only | 0.430 ± 0.067 | 0.536 ± 0.050 |
+| Channel branch only (= iTransformer) | 0.326 ± 0.066 | 0.406 ± 0.087 |
+| Both, simply glued (no cross-attention, no gate) | 0.420 ± 0.079 | 0.533 ± 0.060 |
+| **Full proposed (cross-attention + gate)** | **0.449 ± 0.060** | **0.552 ± 0.024** |
+
+What we learn (in simple words):
+1. **The body graph is the strong part.** Graph only (0.430) is far better than channel only (0.326).
+2. **Just gluing the two branches together does not help** (0.420, about the same as graph only).
+   The weak channel branch adds noise.
+3. **The smart fusion is what makes the combination work:** with cross-attention and the gate the
+   model is the best version (0.449) and by far the most stable (accuracy ± 0.024). The gate can
+   lean on the graph branch and use the channel branch only where it helps.
+4. Caution: the macro-F1 gaps (+0.019 to +0.029) are inside the fold spread, so they are hints; the
+   stability gain is the clearest effect.
+
+### What the training logs show (all models)
+- **Overfitting:** training loss falls to about 0.02–0.05 within ~10 epochs, while validation
+  macro-F1 stops improving after a few epochs. The models memorise the training people.
+- **Noisy validation:** validation macro-F1 jumps by up to ±0.1 from one epoch to the next, and it
+  often differs a lot from the test score (e.g. graph only, fold 3: validation 0.60, test 0.37).
+  Reason: the validation group is small (about 1/6 of the training people, only 1–3 people for
+  small classes like ACL or HOA), so early stopping picks the "best" epoch from a noisy signal.
+- This affects **all models in the same way**, so the comparison stays fair. But it probably holds
+  every model back (they all end near 0.43–0.46) and makes the ± spreads large.
+- Possible improvement for later (must be applied to **all** models and all re-run): stronger
+  regularisation (more dropout / augmentation) and a steadier stopping rule. Listed as a limitation.
