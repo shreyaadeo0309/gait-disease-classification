@@ -222,24 +222,88 @@ recordings. Brand may help it rule out stroke, though.
 
 ---
 
-## 5. Conclusion (so far)
+## 5. Explaining the Proposed model (which body parts and which branch it uses)
+
+We ran the 5 saved Proposed models on their own test people (no training) and recorded:
+- **graph attention**: how much each body part "listens" to each body part it is connected to;
+- **gate**: for each recording, 1 = trusts the body-graph branch, 0 = trusts the channel branch.
+
+### 5a. Graph attention per disease
+
+![Graph attention](../results/explain_graph_attention.png)
+
+How to read it: each row is a body part, and its numbers show how it splits its attention over the parts
+it is connected to (a row adds up to 1). The head is connected to itself and the lower back (2 parts),
+the lower back to all 4, and each foot to the lower back, itself and the other foot (3 parts).
+
+**Result: the attention is almost perfectly even.** Every body part splits its attention equally over its
+neighbours: head 0.50 / 0.50, lower back about 0.25 each, feet about 0.33 each. This is the same for all
+8 diseases. The largest differences are tiny:
+- knee osteoarthritis: the head listens slightly more to the lower back (0.53 vs 0.47);
+- ACL: the right foot listens slightly more to the lower back (0.35);
+- ACL: the lower back listens slightly more to itself (0.27).
+
+These are differences of 0.02–0.03, too small to call a real body-part pattern.
+
+**What this means (in simple words):**
+- The model did **not** learn to prefer some body connections over others. The graph attention behaves
+  like a simple "average your neighbours" step.
+- The graph branch still helps (graph only 0.430 vs channel only 0.326 macro-F1). So the useful part is
+  the **body structure itself** (which sensors are linked, and knowing which sensor is which body part),
+  not attention weights that change per disease.
+- A likely reason: after the graph layer, our model joins all 4 body parts together into one vector
+  (the "merge" step) and passes it to the time Transformer. That step can use every body part directly,
+  so the model has no need to adjust the attention.
+
+### 5b. Gate per disease
+
+![Gate](../results/explain_gate.png)
+
+**Result: the gate is about 0.52–0.54 for every disease** (spread about ± 0.03–0.04). The model uses both
+branches almost equally, leaning very slightly towards the body-graph branch, and it does **not**
+switch branches depending on the disease.
+
+**What this means:** the gate acts like a fixed mix of about 53 % graph and 47 % channel, not as a
+per-patient switch. The benefit of the full fusion seen in the ablations (better than simple gluing, much
+more stable) is therefore more likely to come from the **cross-attention** step, where each branch reads
+the other's findings, than from the gate.
+
+### 5c. Honest comparison with what we planned
+Our plan said the Proposed model "can explain decisions by body part (graph weights, gate values)" and
+"adapts to each patient's recording (gate)". The experiment shows that **in practice it does neither in a
+strong way**: the attention is even and the gate is nearly constant. We report this as a limitation.
+
+Possible fixes for future work: start the attention with stronger initial values, add a small penalty that
+pushes attention away from "perfectly even", remove the merge step so that the model must rely on the
+graph attention, or explain the model with other tools (for example by hiding one sensor at a time and
+measuring the drop in accuracy).
+
+---
+
+## 6. Conclusion
 
 - We compared four attention-based models under the same honest, subject-wise testing. Three of them
   beat the published base paper on the 8-disease task.
 - Our **Proposed body-graph fusion model is tied overall with the strongest existing model
   (Crossformer)**. It is the **most stable** across groups of unseen people, has the **highest
   recall**, and is **clearly the best on knee osteoarthritis and on the orthopedic group**. Crossformer
-  is better on the neurological diseases.
-- The ablations show that the body graph is the useful branch, and that cross-attention and the gate
-  are needed to combine the two branches well.
+  is better on the neurological diseases. Part of its knee result comes from predicting "knee" more
+  often, at the cost of hip osteoarthritis.
+- The ablations show that the body graph is the useful branch, and that the full fusion (cross-attention
+  + gate) is needed to combine the two branches well.
 - The shortcut checks show that **all models partly use the sensor brand** (and some age effects), even
   after removing gravity. Our model is not immune. Its knee-osteoarthritis strength is not explained by
   brand or age alone.
+- The explanation step shows that the graph attention stays **even** and the gate stays **nearly
+  constant** (about 0.53) for every disease. So the benefit comes from the body structure and the
+  cross-attention, not from disease-specific attention or branch switching. The promised "explanation
+  by body part" is weak in practice.
 - **Limitations:**
   - All models overfit the training people quickly.
   - The validation group used for early stopping is small, so its score is noisy.
   - Small classes make per-disease scores uncertain.
   - Sensor brand is mixed up with disease in the dataset, and the models partly use it.
   - Our setup is not identical to the base paper's.
+  - The graph attention and gate do not give strong per-disease explanations.
 
 Figures and result tables are in the `results/` folder (copied from Google Drive).

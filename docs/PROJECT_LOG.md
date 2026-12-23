@@ -276,3 +276,16 @@ What we learn (in simple words):
   models see their test data exactly as in training. Training behaviour is unchanged.
 - Tested on the fake dataset (works; values are flat there, as expected after 2 epochs on random data).
 - Added a cell at the end of the Colab notebook.
+
+## 23 Dec 2026 — Explanation results (methodology step 9)
+- Ran the explanation cell in Colab; copied `explain_graph_attention.png` and `explain_gate.png` into `results/`.
+- **Graph attention is almost perfectly even** for every disease (head 0.50/0.50, lower back ~0.25 each,
+  feet ~0.33 each). Biggest differences are only 0.02–0.03 (e.g. knee OA: head → lower back 0.53).
+  The model did not learn to prefer some body connections. The graph helps through its **structure**,
+  not through attention weights. Likely reason: the merge step after the graph layer sees all 4 body parts
+  directly, so the attention has no reason to change.
+- **Gate is about 0.52–0.54 for every disease:** a fixed mix (slightly more graph), not a per-patient
+  switch. The fusion benefit seen in the ablations probably comes from cross-attention.
+- Honest outcome: the planned "explain decisions by body part" and "adapts to each patient (gate)"
+  are weak in practice. Recorded as a limitation with ideas for future work.
+- **All experiments in the methodology are now finished.** Next: paperwork (report, slides).
