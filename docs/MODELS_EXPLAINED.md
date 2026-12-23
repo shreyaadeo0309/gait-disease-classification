@@ -1,5 +1,7 @@
 # The models, explained simply
 
+> Unfamiliar word? See the [word list](GLOSSARY.md). Short version of the whole project: [one page](PROJECT_IN_SIMPLE_WORDS.md).
+
 Every model gets the same input: **one 2-second window = 200 time steps × 24 channels**
 (4 sensors × 6 signals: gravity-free acceleration X/Y/Z and rotation speed X/Y/Z).
 Every model gives the same output: **a score for each of the 8 classes**.

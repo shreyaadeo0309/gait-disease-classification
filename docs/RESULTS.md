@@ -1,5 +1,7 @@
 # Results
 
+> Unfamiliar word? See the [word list](GLOSSARY.md). Short version of the whole project: [one page](PROJECT_IN_SIMPLE_WORDS.md).
+
 All models were trained and tested the same way: same data, same 5 subject-wise folds, same
 settings (Colab T4 GPU). Every number is measured on **recordings of people the model never saw**,
 given as mean ± standard deviation over the 5 folds.

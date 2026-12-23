@@ -1,5 +1,7 @@
 # Project log (diary)
 
+> Unfamiliar word? See the [word list](GLOSSARY.md). Short version of the whole project: [one page](PROJECT_IN_SIMPLE_WORDS.md).
+
 A simple record of what we did, why, and what we found. Newest entry at the bottom.
 
 ---
@@ -289,3 +291,10 @@ What we learn (in simple words):
 - Honest outcome: the planned "explain decisions by body part" and "adapts to each patient (gate)"
   are weak in practice. Recorded as a limitation with ideas for future work.
 - **All experiments in the methodology are now finished.** Next: paperwork (report, slides).
+
+## Keeping the documents simple
+- Checked the docs: sentences were simple, but technical words (fold, gate, macro-F1, ablation,
+  cross-attention …) were used often without one place that explains them.
+- Added `docs/GLOSSARY.md` (every technical word in plain language) and
+  `docs/PROJECT_IN_SIMPLE_WORDS.md` (the whole project on one page). Linked from the README and the
+  top of every document.

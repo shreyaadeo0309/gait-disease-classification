@@ -76,6 +76,8 @@ python src/compare.py
 
 ## Documents
 
+- **[docs/PROJECT_IN_SIMPLE_WORDS.md](docs/PROJECT_IN_SIMPLE_WORDS.md) – the whole project on one page (start here)**
+- [docs/GLOSSARY.md](docs/GLOSSARY.md) – what every technical word means
 - [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md) – diary of everything we did, in simple words
 - [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md) – step-by-step instructions
 - [docs/MODELS_EXPLAINED.md](docs/MODELS_EXPLAINED.md) – how each model works, simply
